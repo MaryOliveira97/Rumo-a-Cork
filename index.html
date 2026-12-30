@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14532d">
+<title>Rumo a Cork</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+  body{background:#0b2e1f;color:#eef7f0;min-height:100vh;padding-bottom:84px}
+  header{background:linear-gradient(160deg,#14532d,#1b6b3a 55%,#e67e22);padding:28px 20px 22px;border-radius:0 0 28px 28px}
+  header h1{font-size:30px;letter-spacing:.5px}
+  header p{opacity:.92;margin-top:6px;font-size:15px;line-height:1.45}
+  .hearts{font-size:22px;margin-top:12px;letter-spacing:4px}
+  main{padding:18px 16px;max-width:520px;margin:0 auto}
+  section{display:none}
+  section.active{display:block}
+  h2{font-size:20px;margin:6px 2px 14px}
+  .card{background:#123c28;border:1px solid #1f5c3d;border-radius:18px;padding:16px;margin-bottom:12px}
+  .item{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid #1f5c3d;cursor:pointer;font-size:16px}
+  .item:last-child{border-bottom:none}
+  .box{width:26px;height:26px;border-radius:8px;border:2px solid #7fc79a;flex:none;display:flex;align-items:center;justify-content:center;font-size:16px;color:#0b2e1f}
+  .item.done .box{background:#7fc79a}
+  .item.done span{text-decoration:line-through;opacity:.65}
+  .big{font-size:34px;font-weight:800;color:#ffd98a}
+  .bar{height:16px;background:#0b2e1f;border-radius:99px;overflow:hidden;margin:12px 0 8px}
+  .fill{height:100%;background:linear-gradient(90deg,#3fae6a,#ffd98a);width:0%;transition:width .5s}
+  .row{display:flex;gap:10px;margin-top:14px}
+  input{flex:1;min-width:0;padding:13px;border-radius:12px;border:1px solid #1f5c3d;background:#0b2e1f;color:#eef7f0;font-size:16px}
+  button{padding:13px 18px;border:none;border-radius:12px;background:#ff883e;color:#241300;font-weight:700;font-size:15px;cursor:pointer}
+  button.ghost{background:transparent;color:#7fc79a;border:1px solid #1f5c3d}
+  .muted{opacity:.75;font-size:14px;line-height:1.5}
+  .houses{display:flex;align-items:flex-end;gap:6px;height:150px;margin:10px 0 16px}
+  .house{flex:1;border-radius:6px 6px 0 0;position:relative}
+  .house:before{content:'';position:absolute;top:-16px;left:8%;right:8%;height:16px;background:#263238;clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .house:after{content:'';position:absolute;left:32%;right:32%;top:34%;height:26%;background:#fff8e1;border-radius:3px;box-shadow:0 34px 0 #fff8e1}
+  .phrase{font-size:19px;line-height:1.55;text-align:center;padding:8px 4px}
+  #breath{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#7fc79a,#1b6b3a);margin:22px auto;display:flex;align-items:center;justify-content:center;font-weight:700;color:#eef7f0;transition:transform 4s ease-in-out}
+  #breath.grow{transform:scale(1.35)}
+  nav{position:fixed;bottom:0;left:0;right:0;background:#0e3524;border-top:1px solid #1f5c3d;display:flex}
+  nav button{flex:1;background:none;color:#9fd3b2;border-radius:0;padding:14px 4px;font-size:13px}
+  nav button.on{color:#ffab73}
+  .ver{text-align:center;opacity:.4;font-size:11px;margin-top:16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🇮🇪 Rumo a Cork 🍀</h1>
+  <p id="frase"></p>
+  <div class="hearts" id="hearts"></div>
+<div style="display:flex;height:10px;border-radius:99px;overflow:hidden;margin-top:16px"><div style="flex:1;background:#169b62"></div><div style="flex:1;background:#ffffff"></div><div style="flex:1;background:#ff883e"></div></div>
+</header>
+<main>
+  <section id="hoje" class="active">
+    <h2>Hoje, pelo sonho</h2>
+    <div class="card" id="habits"></div>
+    <p class="muted" id="streak"></p>
+  </section>
+  <section id="cofrinho">
+    <h2>Cofrinho da Irlanda</h2>
+    <div class="card">
+      <div class="big" id="saved">R$ 0</div>
+      <div class="bar"><div class="fill" id="fill"></div></div>
+      <p class="muted" id="goalText"></p>
+      <div class="row">
+        <input id="amount" type="number" inputmode="decimal" placeholder="Quanto juntou? Ex: 50">
+        <button onclick="addMoney()">Guardar</button>
+      </div>
+      <div class="row">
+        <input id="goal" type="number" inputmode="numeric" placeholder="Meta total. Ex: 30000">
+        <button class="ghost" onclick="setGoal()">Mudar meta</button>
+      </div>
+    </div>
+    <p class="muted">Cada real aqui é um pedacinho do café na rua colorida, do treino depois do trabalho, do açaí na folga sem medo.</p>
+  </section>
+  <section id="caminho">
+    <h2>O caminho</h2>
+    <div class="card" id="steps"></div>
+    <p class="muted">Sem pressa de pular etapa. Uma de cada vez, mas todo dia um pouquinho.</p>
+  </section>
+  <section id="respirar">
+    <h2>Pra respirar</h2>
+    <div class="card">
+      <div class="houses">
+        <div class="house" style="height:95px;background:#e57373"></div>
+        <div class="house" style="height:120px;background:#ffb74d"></div>
+        <div class="house" style="height:105px;background:#fff176"></div>
+        <div class="house" style="height:130px;background:#81c784"></div>
+        <div class="house" style="height:100px;background:#64b5f6"></div>
+        <div class="house" style="height:118px;background:#ba68c8"></div>
+      </div>
+      <p class="phrase">Um dia você vai passar por uma rua assim, a caminho do trabalho, com um café na mão. E vai lembrar que começou aqui, cansada, mas sem desistir.</p>
+      <div id="breath">respira</div>
+      <div class="row"><button style="flex:1" onclick="breathe()">Respirar junto</button></div>
+    </div>
+  </section>
+  <p class="ver">Rumo a Cork v3 · feito pela Mary</p>
+</main>
+<nav>
+  <button class="on" onclick="tab('hoje',this)">💚 Hoje</button>
+  <button onclick="tab('cofrinho',this)">🐷 Cofrinho</button>
+  <button onclick="tab('caminho',this)">🗺️ Caminho</button>
+  <button onclick="tab('respirar',this)">🍀 Respirar</button>
+</nav>
+<script>
+const HABITS=['Inglês de hoje','Estudei programação','Um passo de freela ou portfólio','Treinei ou descansei sem culpa','Dormi em vez de gastar'];
+const STEPS=['Inglês todo dia, nem que seja pouquinho','Portfólio bonito e publicado','Primeiro freela pago','Freelas virando renda de verdade','Currículo e LinkedIn em inglês','Aplicar pras vagas na Irlanda','Entrevistas, sem desistir no primeiro não','Vaga e visto aprovados','Passagem pra Cork 🍀'];
+const FRASES=['Cada vez que você acordar, estará mais perto de Cork.','Cenário e salário, meu bem. Cenário e salário.','Dormir também é construir o sonho.','Você não precisa pertencer aqui pra sempre.','Um dia de cada vez, rumo à rua colorida.'];
+const today=new Date().toISOString().slice(0,10);
+let S=JSON.parse(localStorage.getItem('rumoCork')||'{}');
+S.days=S.days||{}; S.saved=S.saved||0; S.goal=S.goal||30000; S.steps=S.steps||{};
+S.days[today]=S.days[today]||{};
+function save(){localStorage.setItem('rumoCork',JSON.stringify(S))}
+function money(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0})}
+document.getElementById('frase').textContent=FRASES[new Date().getDate()%FRASES.length];
+function renderHabits(){
+  const done=HABITS.filter((_,i)=>S.days[today][i]).length;
+  document.getElementById('hearts').textContent='💚'.repeat(done)+'🤍'.repeat(HABITS.length-done);
+  document.getElementById('habits').innerHTML=HABITS.map((h,i)=>
+    `<div class="item ${S.days[today][i]?'done':''}" onclick="toggleHabit(${i})"><div class="box">${S.days[today][i]?'✓':''}</div><span>${h}</span></div>`).join('');
+  const full=Object.values(S.days).filter(d=>HABITS.every((_,i)=>d[i])).length;
+  document.getElementById('streak').textContent=done===HABITS.length
+    ?'Dia completo, meu bem. Cork ficou um dia mais perto. 🍀'
+    :`Dias completos até agora: ${full}. Sem culpa nos dias falhados, só continua.`;
+}
+function toggleHabit(i){S.days[today][i]=!S.days[today][i];save();renderHabits()}
+function renderMoney(){
+  document.getElementById('saved').textContent=money(S.saved);
+  const pct=Math.min(100,S.saved/S.goal*100);
+  document.getElementById('fill').style.width=pct+'%';
+  document.getElementById('goalText').textContent=`${pct.toFixed(1).replace('.',',')}% da meta de ${money(S.goal)}. Faltam ${money(Math.max(0,S.goal-S.saved))}.`;
+}
+function addMoney(){const v=parseFloat(document.getElementById('amount').value);if(v>0){S.saved+=v;save();renderMoney();document.getElementById('amount').value=''}}
+function setGoal(){const v=parseFloat(document.getElementById('goal').value);if(v>0){S.goal=v;save();renderMoney();document.getElementById('goal').value=''}}
+function renderSteps(){
+  document.getElementById('steps').innerHTML=STEPS.map((s,i)=>
+    `<div class="item ${S.steps[i]?'done':''}" onclick="toggleStep(${i})"><div class="box">${S.steps[i]?'✓':''}</div><span>${s}</span></div>`).join('');
+}
+function toggleStep(i){S.steps[i]=!S.steps[i];save();renderSteps()}
+function tab(id,btn){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');window.scrollTo(0,0);
+}
+function breathe(){
+  const b=document.getElementById('breath');let n=0;
+  b.textContent='inspira';b.classList.add('grow');
+  const iv=setInterval(()=>{n++;if(n%2){b.textContent='solta';b.classList.remove('grow')}else{b.textContent='inspira';b.classList.add('grow')}
+    if(n>=5){clearInterval(iv);b.textContent='respira';b.classList.remove('grow')}},4000);
+}
+renderHabits();renderMoney();renderSteps();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
+</script>
+</body>
+</html>
