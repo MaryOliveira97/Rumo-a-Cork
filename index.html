@@ -105,9 +105,9 @@
   <button onclick="tab('respirar',this)">🍀 Respirar</button>
 </nav>
 <script>
-const HABITS=['Inglês de hoje','Estudei programação','Um passo de freela ou portfólio','Treinei ou descansei sem culpa','Dormi em vez de gastar'];
+const HABITS=['Inglês de hoje','Estudei programação','Um passo de freela ou portfólio','Treinei ou descansei sem culpa','fiz um plano para o futuro];
 const STEPS=['Inglês todo dia, nem que seja pouquinho','Portfólio bonito e publicado','Primeiro freela pago','Freelas virando renda de verdade','Currículo e LinkedIn em inglês','Aplicar pras vagas na Irlanda','Entrevistas, sem desistir no primeiro não','Vaga e visto aprovados','Passagem pra Cork 🍀'];
-const FRASES=['Cada vez que você acordar, estará mais perto de Cork.','Cenário e salário, meu bem. Cenário e salário.','Dormir também é construir o sonho.','Você não precisa pertencer aqui pra sempre.','Um dia de cada vez, rumo à rua colorida.'];
+const FRASES=['Cada vez que você acordar, estará mais perto de Cork.','Um dia de cada vez, sem desistir.','A constância vence a pressa.','Você não precisa pertencer aqui pra sempre.','Um dia de cada vez, rumo à rua colorida.'];
 const today=new Date().toISOString().slice(0,10);
 let S=JSON.parse(localStorage.getItem('rumoCork')||'{}');
 S.days=S.days||{}; S.saved=S.saved||0; S.goal=S.goal||30000; S.steps=S.steps||{};
